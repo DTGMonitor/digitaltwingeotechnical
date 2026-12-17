@@ -75,7 +75,12 @@ const columns = [
     label: "Documents",
     // PDFs in /public/downloads/. Rendered below as <a download> (not next/link) via the /downloads/ check.
     links: [
-      ["Company profile (PDF)", "/downloads/DTG-Company-Profile.pdf"],
+      // Company profile link HIDDEN pending corrected figures, Dec 2026. The PDF still prints
+      // 50,000+ alarms / 10,000+ hours of monitoring coverage, which now contradicts the live
+      // site (150,000+ / 15,000+ delivered). The FILE is deliberately left in /public/downloads/
+      // and is untouched — only this link is withdrawn, so go-live carries no contradiction.
+      // RESTORE this line once a corrected PDF replaces it. See also app/contact/page.tsx.
+      // ["Company profile (PDF)", "/downloads/DTG-Company-Profile.pdf"],
       ["Capability statement (PDF)", "/downloads/DTG-Capability-Statement.pdf"],
     ],
   },

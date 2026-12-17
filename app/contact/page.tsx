@@ -202,13 +202,17 @@ export default function ContactPage() {
             <h2 id="cx-env-title" className="cx-env__h">
               The ground doesn&rsquo;t keep office hours
             </h2>
-            {/* CLAIM IS SIGN-OFF GATED AND EXACT: "staffed for out-of-hours monitoring".
-                NEVER "24/7", "around the clock" or "always on" without written confirmation of
-                genuine 24/7/365 coverage. Keep this wording identical everywhere it appears. */}
+            {/* 24/7/365 coverage CONFIRMED Dec 2026 — capability statement + director sign-off.
+                24/7 wording approved. This supersedes the former gate, which required the exact
+                phrase "staffed for out-of-hours monitoring" and forbade "24/7", "around the clock"
+                and "always on" pending that written confirmation. The gate is recorded rather than
+                deleted so the next writer can see the claim was cleared, not simply loosened — if
+                coverage ever narrows again, this is the wording to revert to. Keep the 24/7
+                wording identical everywhere it appears. */}
             <p>
               Movement doesn&rsquo;t wait for Monday. DTG&rsquo;s Remote Monitoring Centre in
-              Yogyakarta is staffed for out-of-hours monitoring — engineering eyes on your
-              instrumentation when your own team is off site.
+              Yogyakarta is staffed 24/7 — engineering eyes on your instrumentation every hour of
+              every day, including when your own team is off site.
             </p>
             <YogyaClock />
           </div>
@@ -289,6 +293,14 @@ export default function ContactPage() {
                 <ArrowDown size={18} />
               </span>
             </a>
+            {/* Company profile download HIDDEN pending corrected figures, Dec 2026 — same reason
+                as the withdrawn footer link (components/SiteFooter.tsx). The PDF still prints
+                50,000+ alarms / 10,000+ hours of monitoring coverage, contradicting the live site
+                (150,000+ / 15,000+ delivered). Hidden HERE as well as in the footer because this
+                is the more prominent of the two entry points — withdrawing only the footer link
+                would have left the contradiction a click away on /contact. The FILE is untouched.
+                RESTORE this block once a corrected PDF replaces it. */}
+            {/*
             <a className="cx-cap" href="/downloads/DTG-Company-Profile.pdf" download>
               <span>
                 <span className="cx-cap__place">Company profile</span>
@@ -298,6 +310,7 @@ export default function ContactPage() {
                 <ArrowDown size={18} />
               </span>
             </a>
+            */}
           </div>
         </div>
       </section>

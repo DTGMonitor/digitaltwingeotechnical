@@ -269,10 +269,14 @@ export const detailPages: Record<string, DetailPageContent> = {
   "insights/monitoring-evidence": {
     eyebrow: "Services Evidence",
     title: "Monitoring Evidence",
-    intro: "Monitoring hours, alarm validation, availability and multi-sensor operating evidence.",
+    intro: "Monitoring hours, alarm validation and multi-sensor operating evidence.",
     points: [
-      "9,600+ monitoring hours and 99% monitoring availability.",
-      "50,000+ alarms validated through disciplined escalation control.",
+      // Hours reconciled 9,600+ -> 15,000+ delivered (Dec 2026 capability statement). The "99%
+      // monitoring availability" figure that sat on this line was DROPPED, not carried over: it
+      // appears in neither the capability statement nor the company profile, so it could not be
+      // confirmed against the source of truth. Do not reinstate it without a verified source.
+      "15,000+ monitoring hours delivered.",
+      "150,000+ alarms validated through disciplined escalation control.",
       "Critical alarm events escalated through disciplined review across the monitoring period.",
       "Multi-sensor review across radar, InSAR, prisms, GNSS and LiDAR.",
     ],
