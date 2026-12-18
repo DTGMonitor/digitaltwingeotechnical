@@ -12,10 +12,16 @@
  * progress value is what guarantees identical start and finish across the three figures.
  *
  * ── FIGURE HONESTY (verbatim from the spec) ──
- * · 10,000+ = elapsed monitoring COVERAGE since 1 May 2025 (24h × days; ~720/month; 9,600 was 400
- *   days frozen early Jun 2026; ~10,800 today). Label must say COVERAGE — never staffed hours (would
- *   imply ~22h/day presence and contradict the out-of-hours staffing claim).
+ * · 150,000+ alarms reviewed and triaged. Canonical figure.
+ * · 15,000+ = monitoring hours DELIVERED. Basis changed 2026-12-17: this is no longer the derived
+ *   "elapsed coverage since 1 May 2025" figure (24h × days), which was capped by the calendar and
+ *   had to be labelled COVERAGE because the centre was then staffed out-of-hours only. With
+ *   24/7/365 coverage confirmed (Dec 2026 capability statement + director sign-off) the figure is
+ *   delivered monitoring hours and the label says DELIVERED. Do not reinstate the elapsed-days
+ *   derivation or the 10,000 / 9,600 snapshots it produced.
  * · 10+ years = PEOPLE experience (principal's monitoring leadership). NEVER company age.
+ * · 24/7 = Remote Monitoring Centre coverage. STATIC — not a count-up (see `static` below). The
+ *   24/7 claim was sign-off gated until Dec 2026 and is now approved; see app/contact/page.tsx.
  *
  * The track carries NO axis, NO ticks, NO scale numbers — it is a motion accent, not a measurement.
  * A full bar with a scale reads as a fabricated chart (see the 950 km ScaleBar fix).
@@ -31,24 +37,30 @@ type Figure = {
   final: string;
   unit: string;
   desc: string;
+  /**
+   * A figure that is a ratio, not a quantity ("24/7"). It carries NO "+" suffix and is NOT
+   * counted up — counting to 24/7 would be meaningless and the rAF loop would have to format a
+   * string it cannot interpolate. Its track still draws, so the row stays visually in sync.
+   */
+  static?: boolean;
 };
 
 const FIGURES: Figure[] = [
   {
     label: "Alarm review",
-    to: 50000,
+    to: 150000,
     fmt: "comma",
-    final: "50,000",
+    final: "150,000",
     unit: "alarms reviewed",
-    desc: "Operational alarm records reviewed with the discipline needed for clearer escalation.",
+    desc: "Operational alarm records reviewed and triaged with the discipline needed for clearer escalation.",
   },
   {
-    label: "Monitoring coverage",
-    to: 10000,
+    label: "Monitoring delivered",
+    to: 15000,
     fmt: "comma",
-    final: "10,000",
-    unit: "hours of monitoring coverage",
-    desc: "Continuous coverage of active operating conditions, independently reviewed.",
+    final: "15,000",
+    unit: "hours of monitoring delivered",
+    desc: "Monitoring hours delivered across active operating conditions, independently reviewed.",
   },
   {
     label: "Experience",
@@ -57,6 +69,15 @@ const FIGURES: Figure[] = [
     final: "10",
     unit: "years of monitoring leadership",
     desc: "Deep operational experience across international monitoring programs.",
+  },
+  {
+    label: "Centre coverage",
+    to: 0,
+    fmt: "plain",
+    final: "24/7",
+    unit: "monitoring centre coverage",
+    desc: "Remote Monitoring Centre coverage every hour of every day, year round.",
+    static: true,
   },
 ];
 
@@ -159,17 +180,18 @@ export function ProofBand() {
                 <span
                   className="pb__val"
                   aria-hidden="true"
-                  data-pb-val
-                  data-pb-to={f.to}
-                  data-pb-fmt={f.fmt}
+                  {...(f.static ? {} : { "data-pb-val": true, "data-pb-to": f.to, "data-pb-fmt": f.fmt })}
                 >
                   {f.final}
                 </span>
-                <span className="pb__sfx" aria-hidden="true">
-                  +
-                </span>
+                {!f.static && (
+                  <span className="pb__sfx" aria-hidden="true">
+                    +
+                  </span>
+                )}
                 <span className="sr-only">
-                  {f.final}+ {f.unit}
+                  {f.final}
+                  {f.static ? "" : "+"} {f.unit}
                 </span>
               </p>
               {/* motion accent only — no axis, no ticks, no scale (a scaled bar reads as a fake chart) */}

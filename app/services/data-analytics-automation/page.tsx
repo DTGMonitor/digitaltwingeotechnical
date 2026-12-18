@@ -7,7 +7,7 @@
 //    reader cannot read. FOLLOW-UP: add it the moment it publishes — it is the strongest proof DTG
 //    will have.
 //  - DTG Focus(TM) — deliberately off this page entirely (user's call).
-//  - THE APPLICATIONS NUMBERS (50,000 alarms / 500 TARP / 1,000km / 99% / 3 sites) — they belong to
+//  - THE APPLICATIONS NUMBERS (150,000 alarms / 500 TARP / 950+ km / 99% / 3 sites) — they belong to
 //    Applications. This page CROSS-LINKS to them and never repeats them. Point, don't repeat.
 // The "Why don't you name the methods you use?" FAQ is the deliberate answer to the gap this
 // creates: someone technical will ask, and silence would read as evasion.

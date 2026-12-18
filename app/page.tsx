@@ -12,7 +12,8 @@ import dtgFocusLogo from "@/public/images/dtg-focus-logo-transparent.png";
 // used to live here — "Evidence across monitoring sources" (multi-sensor) and "Independent
 // operating experience" (technology-agnostic) — were removed: both claims are already carried on
 // Services (multi-sensor integration / vendor-independent review) and About (vendor independence),
-// so nothing was lost. Only the three record-figures remain: 50,000+ / 10,000+ / 10+.
+// so nothing was lost. Only the record-figures remain: 150,000+ / 15,000+ / 10+ / 24/7 (the 24/7
+// centre-coverage figure was added 2026-12-17 with the confirmed capability-statement numbers).
 
 const applications: [string, string, string, string, string[]][] = [
   ["Open Pit Mining", "Slope monitoring, alarms and deformation trends.", "/images/operation-gold-mining.png", "/applications/open-pit-mining", ["Radar", "Slopes"]],

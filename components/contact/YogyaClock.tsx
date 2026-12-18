@@ -8,8 +8,11 @@
  * a different timezone and a different second.
  *
  * This states the CURRENT TIME in Yogyakarta. It is not a staffing claim: it says nothing about
- * who is working, only what time it is there. The staffing wording lives in the copy beside it
- * and is sign-off gated ("staffed for out-of-hours monitoring" — never "24/7").
+ * who is working, only what time it is there. The staffing wording lives in the copy beside it:
+ * "staffed 24/7". 24/7/365 coverage was CONFIRMED Dec 2026 (capability statement + director
+ * sign-off), superseding the former gate, which required "staffed for out-of-hours monitoring"
+ * and forbade "24/7" outright. Recorded rather than deleted: if coverage ever narrows, the
+ * out-of-hours wording is what this reverts to.
  */
 
 import { useEffect, useState } from "react";

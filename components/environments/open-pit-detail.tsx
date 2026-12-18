@@ -9,7 +9,7 @@ import {
   type EnvironmentDetailData,
 } from "@/components/sections/environment-detail-page";
 
-// A7 STATS RELOCATION (2026-07-19): the numeric funnel (50,000+ alarms -> 500+ escalations ->
+// A7 STATS RELOCATION (2026-07-19): the numeric funnel (150,000+ alarms -> 500+ escalations ->
 // 50+ fall-of-ground) was RELOCATED to the underground page — those are underground-engagement
 // figures. Per the owner: open pit carries QUALITATIVE copy only (NO numbers) until the principal
 // supplies open-pit-specific figures. This is the number-free version of the same workflow — the
